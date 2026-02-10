@@ -1,7 +1,7 @@
 import { useMusic } from "../hooks/useMusic";
 
 export const MusicPlayer = () => {
-    const {currentTrack} = useMusic();
+    const {currentTrack,formatTime,currentTime} = useMusic();
     return (
         <div className="music-player">
             <audio />
@@ -10,7 +10,7 @@ export const MusicPlayer = () => {
                 <p className="track-artist">{currentTrack.artist}</p>
             </div>
             <div className="progress-container">
-                
+                <span className='time'>{formatTime(currentTime)}</span>
             </div>
         </div>
     );
